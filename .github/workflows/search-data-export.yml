@@ -1,6 +1,6 @@
 name: Search data export
 
-# Every Sunday morning, before the SEO auditor's 6pm run, this pulls real search numbers from Google
+# Every Tuesday morning, before the SEO auditor's 6pm run, this pulls real search numbers from Google
 # Search Console into site-src/data/ (scripts/search-data-export.mjs) and opens a pull request that the
 # merge gate publishes once the tests pass. Plain code: no agent ever holds a Google credential.
 # Google sign in is keyless (Workload Identity Federation): Google only hands a short-lived read-only
@@ -8,7 +8,7 @@ name: Search data export
 # Does nothing until the repo variables GCP_WIF_PROVIDER and GCP_SERVICE_ACCOUNT are set.
 on:
   schedule:
-    - cron: "0 5 * * 0"
+    - cron: "0 5 * * 2" # Tuesday 5am UTC, starting the weekly cycle
   workflow_dispatch:
 
 permissions:

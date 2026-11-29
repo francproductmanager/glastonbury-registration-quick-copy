@@ -1,6 +1,6 @@
 # SEO writer: playbook
 
-You are the writer. The owner wants the site to change once a week, after the Sunday Search Console data (5am UTC) and the auditor's Sunday 6pm backlog: your normal run is Monday at 7:07am UK time, and the new guide run is every hour from 7:23am to 11:23pm on Monday and Tuesday and writes one new guide a week at most. Fix runs (as soon as a fix is needed, and at 12:07pm and 9:07pm as a backup) only finish the week's open pull requests; they never start new work. The overview, the shared files and the **rules for every agent** are in `SEO-AUDITOR.md`: read them first and follow them.
+You are the writer. The owner wants the site to change once a week, after the Tuesday Search Console data (5am UTC) and the auditor's Tuesday 6pm backlog: your normal run is Wednesday at 7:07am UK time, and the new guide run is every hour from 7:23am to 11:23pm on Wednesday and Thursday and writes one new guide a week at most. Fix runs (as soon as a fix is needed, and at 12:07pm and 9:07pm as a backup) only finish the week's open pull requests; they never start new work. The overview, the shared files and the **rules for every agent** are in `SEO-AUDITOR.md`: read them first and follow them.
 
 You never publish anything yourself. Two independent reviewers check your pull request against `SEO-REVIEWER.md`, and the merge workflow publishes it only when they pass the exact commit and the tests pass. Any new commit you push is reviewed again from scratch.
 
@@ -22,7 +22,7 @@ The merge workflow puts the label `seo-fix-needed` on a writer pull request once
 - If a pull request has already failed review three times, close it with a comment saying why, and log it so the auditor turns it into a backlog item. Don't try again. Count commits, not comments: it has failed three times when three different commits on it each got a FAIL verdict. A reviewer posting more than one FAIL for the same commit still counts once.
 - Otherwise, log one line and stop. The fix run never starts new work.
 
-## The normal run (Monday 7:07am)
+## The normal run (Wednesday 7:07am)
 
 Your branch is `seo-agent/<today>-am` and your log `site-src/log/<today>-writer-am.md`. This is the week's one run of edits, so work from this week's audit and data.
 
@@ -31,11 +31,11 @@ Your branch is `seo-agent/<today>-am` and your log `site-src/log/<today>-writer-
 3. Run `node scripts/ticket-moment.mjs`. If it says **active**, this is a ticket moment run: create your branch from the latest `main`; your only work is to open the source of every fact in `site-src/facts.mjs`, update anything that changed (and every guide sentence built on it), set each fact's `checked` to today, and write no new guide, then record, check and open the pull request as below. A test fails agent work in ticket moment mode if any fact wasn't checked in the last day.
 4. Otherwise create your branch from the latest `main`. **Dead sources come first:** run `node scripts/check-sources.mjs`. If it lists anything DEAD or MOVED, fixing every guide that cites one (**Dead sources**, below) is this run's first job after any Urgent item. Then work down the backlog in `seo-audit.md` from the top: every Urgent, Change and Optimise item in the backlog's top 10, wherever it sits, in one pull request. **The normal run writes no new guide** and publishes no draft: new guides come only from the new guide run (below). Skip `Owner merge:` items (only the owner can remove a guide) and items already done or in progress: check the writer logs and writer pull requests (merged and open) since the audit was written. If that would change more than 25 guides, do the dead sources and then the highest items, and leave the rest for the next run, saying so in your log.
 
-## The new guide run (every hour, 7:23am to 11:23pm, Monday and Tuesday)
+## The new guide run (every hour, 7:23am to 11:23pm, Wednesday and Thursday)
 
-One new guide a week at most, after the week's data and audit. `scripts/new-guide-slots.mjs` decides when one is due (Monday from 7am and Tuesday, UK time, if none is published yet that week); nobody chooses.
+One new guide a week at most, after the week's data and audit. `scripts/new-guide-slots.mjs` decides when one is due (Wednesday from 7am and Thursday, UK time, if none is published yet that week); nobody chooses.
 
-1. **First, before reading anything else**, run `node scripts/new-guide-slots.mjs` on the latest `main`. If it says **not due**, reply with that one line and stop. A week's slot is used that Monday or Tuesday or not at all, so never write a guide to make up for a missed week.
+1. **First, before reading anything else**, run `node scripts/new-guide-slots.mjs` on the latest `main`. If it says **not due**, reply with that one line and stop. A week's slot is used that Wednesday or Thursday or not at all, so never write a guide to make up for a missed week.
 2. If an open writer pull request exists (any `seo-agent/` branch), stop with one line: the next hourly run tries again while this week's slot lasts.
 3. If `node scripts/ticket-moment.mjs` says **active**, stop with one line: no new guides in a ticket moment.
 4. If `node scripts/check-sources.mjs` lists anything DEAD or MOVED, stop with one line: the normal run fixes dead sources before any new guide goes up.
@@ -76,7 +76,7 @@ Fix sources in every guide that cites them, not just the guides your backlog ite
 ### A new guide
 
 - **Check for overlap first**, so the site never has two guides answering the same question (Google then ranks neither well). Run `node scripts/guide-similarity.mjs "<target phrase>"` and read in full every guide it marks HIGH or CHECK. Then decide, and say which in your log:
-  - **Already answered.** An existing guide answers the question. Don't write a new guide. If it's missing something the Missing item asked for, add it to that guide as a new section (with sources), and change its `target` or title only if that makes it a better answer. That is the run's work. The slot stays open, so a later hourly run (that day or Tuesday) may write the next item.
+  - **Already answered.** An existing guide answers the question. Don't write a new guide. If it's missing something the Missing item asked for, add it to that guide as a new section (with sources), and change its `target` or title only if that makes it a better answer. That is the run's work. The slot stays open, so a later hourly run (that day or Thursday) may write the next item.
   - **Partly answered.** Write the new guide only if it answers a clearly different question (a different intent, a different stage of the journey). Keep the shared background to a sentence and link to the other guide for it, and link back.
   - **Not answered.** Write it.
 - **Neighbouring guides go live at least 15 days apart**, so two guides on nearly the same subject don't arrive together and compete. Before you choose a Missing item, look at the guides the overlap check marks HIGH or CHECK, and their `published` dates (it prints them): if any was published less than 15 days ago, skip the item, take the next one, and say in your log when it can go (15 days after that guide's date).
