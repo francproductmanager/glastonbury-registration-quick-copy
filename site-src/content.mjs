@@ -202,7 +202,7 @@ export const GUIDES = [
         head: ["Festival", "Sale", "Ticket price", "Deposit", "Sold out in"],
         rows: [
           ["2024", "Sunday 19 November 2023, 9am", "£360", "£75", "About 57 minutes"],
-          ["2025", "Sunday 17 November 2024, 9am", "£378.50", "£75", "About 35 minutes"],
+          ["2025", "Sunday 17 November 2024, 9am", "£368.50", "£75", "About 35 minutes"],
           ["2026", "No festival (fallow year)", "", "", ""],
           ["2027", "Sunday 4 October 2026, 9am", "{{fact:ticketPrice}}", "{{fact:deposit}}", "About 42 minutes"],
         ],
