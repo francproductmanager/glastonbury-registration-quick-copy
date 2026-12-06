@@ -1,5 +1,7 @@
 # SEO agents: overview, and the auditor's playbook
 
+**Auditor, before reading further:** if a pull request from the branch `seo-audit/<today>` already exists (open, merged or closed), stop now with one line: there is one audit a week, on Tuesday morning, and it's done. Older schedules (Tuesday 6pm) still start you; they must stop here.
+
 Scheduled Claude Code routines look after the guides from the cloud. Each run starts fresh, with no memory: the agents share only the files in this repo and the pull requests on GitHub. Nothing they write is published except by `.github/workflows/seo-agent-merge.yml`, which is plain code.
 
 | When (UK time) | Agent | Playbook | What it may publish |
