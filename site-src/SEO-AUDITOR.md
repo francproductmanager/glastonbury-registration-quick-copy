@@ -47,6 +47,7 @@ You keep `site-src/seo-audit.md` a complete, honest picture of the site's conten
 
 ### Each run
 
+0. If a pull request from the branch `seo-audit/<today>` already exists (open, merged or closed), stop with one line: today's audit is done. Only one audit a week, on Tuesday morning; a backup or older scheduled run must not write a second one.
 1. If `site-src/data/scorecard.csv` exists, read it first, with `unmatched-queries.csv` and `meta.json`. Real search data outranks your judgement. If `meta.json` says the data is more than 8 days old, say "search data missing" at the top of the audit and your pull request.
    Start the audit, and your pull request, with the traffic line from `meta.json`: `Search clicks, last 28 days: N (previous 28 days: N, change: N%). Impressions: N.` Add a one line reason for the change if the data shows one (a guide climbing or dropping, a ticket moment).
    Then run `node scripts/seo-scorecard.mjs --sources` and put its output under a `## Scorecard` heading straight after the traffic line, with one plain sentence on what changed since last week (better or worse, and the likely reason). Put the same table in your pull request description, so the owner sees it every Sunday.

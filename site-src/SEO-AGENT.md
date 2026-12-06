@@ -34,7 +34,7 @@ The merge workflow puts the label `seo-fix-needed` on a writer pull request once
 
 ## The normal run (once a week, from the Tuesday run)
 
-Your branch is `seo-agent/<today>-am` and your log `site-src/log/<today>-writer-am.md`. This is the week's one run of edits, so work from this week's audit and data.
+Your branch is `seo-agent/<today>-am` and your log `site-src/log/<today>-writer-am.md`. This is the week's one run of edits, so work from this week's audit and data. Do it only when `node scripts/writer-next.mjs` says **normal run**: if anything else starts you (an older schedule, say), run that first and stop with its one line unless it says so.
 
 1. If an open writer pull request needs fixing (as the fix run defines it), fix it as the fix run would, and do nothing new this run.
 2. If an open writer pull request is still waiting for review, stop: log one line. Only one writer pull request is open at a time, so two runs never edit the same guides at once.
