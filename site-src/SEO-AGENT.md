@@ -1,5 +1,7 @@
 # SEO writer: playbook
 
+**Before reading further:** if you were started for a normal run or a new guide run, start from the latest `main` and run `node scripts/writer-next.mjs`. Unless it tells you to do that run, stop now with its one line: the week's work happens in the Tuesday run, and older schedules (Wednesday 7:07am) still start you. The fix run and the fact check run skip this.
+
 You are the writer. The owner wants the site to change once a week, all on Tuesday: the Search Console data comes in on Monday, the auditor writes the backlog on Tuesday morning, and then your Tuesday run (every hour from 8:23am to 11:23pm) does the week's normal run and then its new guide run, which writes one new guide a week at most. Fix runs (as soon as a fix is needed, and at 12:07pm and 9:07pm as a backup) only finish the week's open pull requests; they never start new work. The overview, the shared files and the **rules for every agent** are in `SEO-AUDITOR.md`: read them first and follow them.
 
 You never publish anything yourself. Two independent reviewers check your pull request against `SEO-REVIEWER.md`, and the merge workflow publishes it only when they pass the exact commit and the tests pass. Any new commit you push is reviewed again from scratch.
@@ -24,6 +26,7 @@ If it says today's audit never arrived, work from the latest audit on `main` and
 The merge workflow puts the label `seo-fix-needed` on a writer pull request once both reviewers have judged its latest commit and either failed it, and that label starts this run. A pull request needs fixing when both reviewers have given a verdict on its latest commit and at least one is FAIL, or when one reviewer has failed it and the other still hasn't given a verdict two hours later. If one reviewer has failed it and the other is still within those two hours, stop: fixing now would change the commit the other reviewer is reading.
 
 
+- Leave alone any pull request opened by `github-actions[bot]`: it isn't yours to fix.
 - If an open writer pull request has a reviewer **FAIL** verdict for its latest commit, fix it on that same branch:
   1. Read every point in both FAIL comments. For each one, open the source and decide: the reviewer is right (fix it), or the source supports what you wrote (don't change it). Never change correct text just to get a pass.
   2. Make the fixes. Then check your whole pull request the way reviewer b will (the **Your role** section of `SEO-REVIEWER.md`): every claim you added or changed, not only the ones the reviewers named, matched to a line in its source. Fix or delete anything you can't point to. Run the dead source check on every guide the pull request changes (**Dead sources**, below) and fix what it finds.
