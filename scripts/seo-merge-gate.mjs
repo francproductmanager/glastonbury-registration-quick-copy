@@ -10,7 +10,9 @@
 //   if REQUIRE_SIGNED_REVIEWS is "true", each pass carries a signature made with REVIEW_SIGNING_KEY, which only
 //     the reviewers' own cloud environment holds: every agent acts on GitHub as the owner, so this is what
 //     stops the writer recording a pass for its own work
-//   it is up to date with main; if not, the gate merges main in and reruns the tests
+//   it is up to date with main; if not, the gate merges main in and reruns the tests. It does this even when the
+//     tests failed, because a pull request opened before a fix reached main (an expired fact, say) fails for a
+//     reason that is no longer true: without this it stayed stuck for days in December 2026
 // A test run that was stopped before it finished (its time limit hit while a download crawled, or GitHub cancelled
 // it) says nothing about the change, so the gate starts it again, up to RERUNS times, instead of leaving it stuck.
 // On the sweep it also opens an issue for any agent pull request open longer than STUCK_HOURS, saying why it
@@ -51,6 +53,7 @@ const FIX_LABEL = "seo-fix-needed";
 const RERUNS = 2;
 const STOPPED = ["cancelled", "timed_out"];
 const STUCK_HOURS = 12;
+const CANARY_HOURS = 30;
 const STUCK_TITLE = "Pull request stuck: #"; // none was open under the old title, "SEO agent pull request stuck: #"
 
 const BOT = "github-actions[bot]";
@@ -98,6 +101,17 @@ function checkDependabot(pr, files) {
   }
 }
 
+const behind = (head) => api(`${R}/compare/main...${head}`).behind_by > 0;
+// Merges main into the pull request, starts the tests on the result, and waits for them
+function refresh(n, head, branch, why) {
+  try { run("gh", ["api", "-X", "PUT", `${R}/pulls/${n}/update-branch`, "-f", `expected_head_sha=${head}`]); }
+  catch (e) { if (workflowRefused(e)) { sayOnce(n, HAND); stop("changes a workflow file; waits for the owner's click"); } throw e; }
+  for (let t = 0; t < 30 && api(`${R}/pulls/${n}`).head.sha === head; t++) run("sleep", ["4"]);
+  // Pushes made by this workflow don't start other workflows, so start the tests directly
+  run("gh", ["workflow", "run", "test.yml", "--repo", REPO, "--ref", branch]);
+  wait(why);
+}
+
 function gate(pr) {
   const n = pr.number, branch = pr.head.ref, head = pr.head.sha, author = pr.user.login;
   const prefix = Object.keys(ROLES).find((p) => branch.startsWith(p));
@@ -127,6 +141,8 @@ function gate(pr) {
       }
       stop(`the tests were stopped before finishing on ${head}, ${RERUNS + 1} times; they need a look`);
     }
+    // Failed, but main has moved on since: the failure may be one main has fixed, so test it against main
+    if (behind(head)) refresh(n, head, branch, "the tests failed and it was behind main: merged main in and started the tests again");
     stop(`the test check hasn't passed on ${head}`);
   }
 
@@ -179,14 +195,7 @@ function gate(pr) {
   }
 
   // Publish only what was tested against the current main
-  if (api(`${R}/compare/main...${head}`).behind_by > 0) {
-    try { run("gh", ["api", "-X", "PUT", `${R}/pulls/${n}/update-branch`, "-f", `expected_head_sha=${head}`]); }
-    catch (e) { if (workflowRefused(e)) { sayOnce(n, HAND); stop("changes a workflow file; waits for the owner's click"); } throw e; }
-    for (let t = 0; t < 30 && api(`${R}/pulls/${n}`).head.sha === head; t++) run("sleep", ["4"]);
-    // Pushes made by this workflow don't start other workflows, so start the tests directly
-    run("gh", ["workflow", "run", "test.yml", "--repo", REPO, "--ref", branch]);
-    wait("was behind main: merged main in and started the tests again");
-  }
+  if (behind(head)) refresh(n, head, branch, "was behind main: merged main in and started the tests again");
 
   try { run("gh", ["api", "-X", "PUT", `${R}/pulls/${n}/merge`, "-f", "merge_method=squash", "-f", `sha=${head}`]); }
   catch (e) {
@@ -217,9 +226,15 @@ const stuckIssues = sweep ? all(`${R}/issues?state=open&creator=github-actions%5
 // unnoticed (the writer starts nothing new while its pull request is open). The monthly canary is left out
 function noteIfStuck(pr, why) {
   const hours = Math.floor((Date.now() - Date.parse(pr.created_at)) / 36e5);
-  if (pr.state !== "open" || hours < STUCK_HOURS || (pr.user.login === BOT && pr.head.ref.startsWith("seo-agent/"))) return;
+  const canary = pr.user.login === BOT && pr.head.ref.startsWith("seo-agent/");
+  // The monthly canary closes itself within a day; one open longer is blocking the writer, so report it too
+  if (pr.state !== "open" || hours < (canary ? CANARY_HOURS : STUCK_HOURS)) return;
   if (stuckIssues.some((i) => i.title === `${STUCK_TITLE}${pr.number}`)) return;
-  const body = pr.head.ref.startsWith("dependabot/") ? [
+  const body = canary ? [
+    `#${pr.number} is the monthly reviewer check (canary). It has been open for ${hours} hours, but the canary workflow should close it within a day. While it is open, the writer starts no new work and no new guide is written.`,
+    "",
+    "Run the SEO reviewer canary workflow by hand (Actions tab, SEO reviewer canary, Run workflow) with step \"check\": it records whether the reviewers caught the planted mistake and closes the pull request. This issue closes itself within a few hours of the pull request being closed.",
+  ].join("\n") : pr.head.ref.startsWith("dependabot/") ? [
     `#${pr.number} (a Dependabot update: ${pr.title}) has been open for ${hours} hours without going live. The merge gate's last check said: ${why}`,
     "",
     "If the pull request has a comment saying it needs you, open it, check the tests passed and click Merge, or close it if you don't want the update. This issue closes itself within a few hours of the pull request being merged or closed.",
