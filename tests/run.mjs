@@ -468,12 +468,28 @@ await test("New guides go live only in their slots: no more on a day than it has
   const perWeek = new Map();
   for (const g of GUIDES) if (!g.draft && g.published >= WEEKLY_FROM) perWeek.set(weekStartOf(g.published), [...(perWeek.get(weekStartOf(g.published)) || []), g.slug]);
   for (const [monday, slugs] of perWeek) assert(slugs.length <= 1, `${slugs.join(", ")} all published in the week from ${monday}: the owner wants one new guide a week at most`);
-  eq([slotsOn("2026-12-02"), slotsOn("2026-12-03"), slotsOn("2026-12-04"), slotsOn("2026-12-08")], [1, 1, 0, 0], "weekly slots: Wednesday and Thursday only");
+  eq([slotsOn("2026-12-02"), slotsOn("2026-12-03"), slotsOn("2026-12-04"), slotsOn("2026-12-07")], [1, 1, 0, 0], "weekly slots: Wednesday and Thursday only, until the Tuesday cycle");
+  eq([slotsOn("2026-12-08"), slotsOn("2026-12-09"), slotsOn("2026-12-14"), slotsOn("2026-12-15")], [1, 0, 0, 1], "weekly slots from 8 December: Tuesday only");
+  eq([weekStartOf("2026-12-07"), weekStartOf("2026-12-08"), weekStartOf("2026-12-14")], ["2026-12-02", "2026-12-08", "2026-12-08"], "weeks run Tuesday to Monday from 8 December");
   const perDay = new Map();
   for (const g of GUIDES) if (!g.draft && g.published >= START) perDay.set(g.published, [...(perDay.get(g.published) || []), g.slug]);
   for (const [date, slugs] of perDay) {
     assert(slugs.length <= slotsOn(date), `${slugs.join(", ")} published on ${date}, which has ${slotsOn(date)} new guide slot(s) (node scripts/new-guide-slots.mjs --list)`);
   }
+});
+await test("The writer's Tuesday run does the audit, the normal run and the new guide in order, one pull request at a time", async () => {
+  const { decide } = await import(join(ROOT, "scripts", "writer-next.mjs"));
+  const base = { today: "2026-12-08", hour: 9, weekday: 2, openWriter: null, audit: "merged", normalDone: false, slotDue: true };
+  const say = (o) => decide({ ...base, ...o }).split(":")[0];
+  eq(say({ weekday: 3 }), "done", "only on Tuesday");
+  eq(say({ hour: 6 }), "wait", "not before 7am");
+  eq(say({ openWriter: 140 }), "wait", "one writer pull request at a time");
+  eq([say({ audit: "none" }), say({ audit: "open" })], ["wait", "wait"], "waits for the morning audit");
+  eq(say({ audit: "none", hour: 14 }), "normal run", "stops waiting for the audit at 2pm");
+  assert(/latest audit/.test(decide({ ...base, audit: "none", hour: 15 })), "says when it works without today's audit");
+  eq(say({}), "normal run", "normal run first");
+  eq(say({ normalDone: true }), "new guide run", "then the new guide");
+  eq(say({ normalDone: true, slotDue: false }), "done", "then done for the week");
 });
 await test("Search export adds a guide's jump link rows to its total instead of replacing it", async () => {
   const { combine } = await import(join(ROOT, "scripts", "search-rows.mjs"));

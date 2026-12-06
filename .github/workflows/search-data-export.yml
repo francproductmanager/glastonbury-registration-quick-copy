@@ -1,14 +1,18 @@
 name: Search data export
 
-# Every Tuesday morning, before the SEO auditor's 6pm run, this pulls real search numbers from Google
-# Search Console into site-src/data/ (scripts/search-data-export.mjs) and opens a pull request that the
-# merge gate publishes once the tests pass. Plain code: no agent ever holds a Google credential.
+# Every Monday, the day before the agents' Tuesday cycle (audit at 7am, then the writer), this pulls real
+# search numbers from Google Search Console into site-src/data/ (scripts/search-data-export.mjs) and opens a
+# pull request that the merge gate publishes once the tests pass. Plain code: no agent ever holds a Google
+# credential. GitHub starts scheduled runs late, by 6 to 18 hours in late 2026, so it runs on Monday morning
+# and again at midday (the second run does nothing if this week's data is already in), and it starts the
+# merge gate itself instead of waiting for the gate's next sweep.
 # Google sign in is keyless (Workload Identity Federation): Google only hands a short-lived read-only
 # token to this workflow, running from main, in the "search-data" environment (which only main can use).
 # Does nothing until the repo variables GCP_WIF_PROVIDER and GCP_SERVICE_ACCOUNT are set.
 on:
   schedule:
-    - cron: "0 5 * * 2" # Tuesday 5am UTC, starting the weekly cycle
+    - cron: "0 5 * * 1" # Monday 5am UTC
+    - cron: "0 12 * * 1" # Monday midday UTC: a second try, in case the first never ran
   workflow_dispatch:
 
 permissions:
@@ -53,6 +57,11 @@ jobs:
           GSC_SITE: ${{ vars.GSC_SITE }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Already done this week (main has data exported in the last 3 days, or a data pull request is open)?
+          if node -e 'const m=require("./site-src/data/meta.json");process.exit(Date.now()-Date.parse(m.generated)<3*864e5?0:1)' 2>/dev/null \
+            || [ -n "$(gh pr list --repo "${{ github.repository }}" --state open --json headRefName --jq '.[] | select(.headRefName | startswith("seo-data/")) | .headRefName')" ]; then
+            echo "This week's search data is already in, or its pull request is open: nothing to do."; exit 0
+          fi
           node scripts/search-data-export.mjs
           today=$(date -u +%Y-%m-%d); branch="seo-data/$today"
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -62,6 +71,8 @@ jobs:
           gh pr create --base main --head "$branch" --title "Search data: $today" --body "This week's Search Console numbers for the SEO auditor. Data files only."
           # Pushes by this workflow don't start other workflows, so start the tests for the merge gate
           gh workflow run test.yml --ref "$branch"
+          # And start the merge gate now: it waits for those tests and merges, so the data is in well before Tuesday
+          sleep 30; gh workflow run seo-agent-merge.yml --ref main
       - name: Report a failed export
         if: failure()
         env:
