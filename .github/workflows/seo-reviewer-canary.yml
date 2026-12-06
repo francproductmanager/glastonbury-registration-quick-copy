@@ -1,17 +1,22 @@
 name: SEO reviewer canary
 
 # Checks the SEO reviewer agents actually catch errors (see site-src/SEO-AUDITOR.md).
-# On the first Monday of each month this opens a writer style pull request with one known wrong
+# On the first Thursday of each month (well away from the agents' Tuesday cycle, so it never holds up the
+# writer, who starts no new work while a writer pull request is open) this opens a writer style pull request with one known wrong
 # fact planted in an otherwise unchanged guide. The planted errors live in the CANARY_CASES secret,
 # never in the repo, so a reviewer reading the repo can't recognise one; a different one each month.
-# At 1pm UTC the same day (before the writer's fix run) it checks the verdicts on the planted commit:
-# both reviewers should have failed it. If either passed it, or neither reviewed it, it opens an issue.
+# Every day at 1pm UTC it checks the verdicts on any canary opened at least 4 hours earlier (normally
+# the same Thursday): both reviewers should have failed it. If either passed it, or neither reviewed it,
+# it opens an issue. Either way it closes the canary, so it can't sit open blocking the writer.
+# Which step to run comes from which schedule fired, never from the clock: GitHub sometimes starts a
+# scheduled run hours late, and in December 2026 a late check run was taken for a plant run, which
+# opened a canary that stayed open (blocking that week's new guide) until the next Monday.
 # The merge gate never merges a writer branch opened by GitHub Actions, so a canary never goes live.
 # One planted error a month is a smoke alarm, not a measurement.
 on:
   schedule:
-    - cron: "0 8 * * 1" # first Monday of the month, 8am UTC: plant
-    - cron: "0 13 * * 1" # same day, 1pm UTC: check
+    - cron: "0 8 * * 4" # Thursdays 8am UTC: plant, on the first Thursday of the month only
+    - cron: "0 13 * * *" # every day 1pm UTC: check and close any canary opened 4+ hours ago
   workflow_dispatch:
     inputs:
       step:
@@ -34,12 +39,20 @@ jobs:
         id: when
         env:
           STEP: ${{ github.event.inputs.step }}
+          CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          day=$(date -u +%-d); hour=$(date -u +%-H)
-          if [ -n "$STEP" ]; then echo "step=$STEP" >> "$GITHUB_OUTPUT"
-          elif [ "$day" -le 7 ] && [ "$hour" -lt 12 ]; then echo "step=plant" >> "$GITHUB_OUTPUT"
-          elif [ "$day" -le 7 ]; then echo "step=check" >> "$GITHUB_OUTPUT"
-          else echo "step=none" >> "$GITHUB_OUTPUT"; fi
+          # Plant only from the Thursday 8am schedule, and only if it is still that Thursday (first of the month):
+          # a run GitHub starts late enough to land on another day skips this month rather than plant late
+          day=$(date -u +%-d); weekday=$(date -u +%u)
+          open=$(gh pr list --repo "$REPO" --state open --author "app/github-actions" --json headRefName --jq '[.[] | select(.headRefName | startswith("seo-agent/"))] | length')
+          if [ -n "$STEP" ]; then step="$STEP"
+          elif [ "$CRON" = "0 8 * * 4" ] && [ "$weekday" = 4 ] && [ "$day" -le 7 ] && [ "$open" = 0 ]; then step=plant
+          elif [ "$CRON" = "0 13 * * *" ] && [ "$open" != 0 ]; then step=check
+          else step=none; fi
+          echo "Schedule '${CRON:-manual}', day $day, weekday $weekday, open canaries $open: $step"
+          echo "step=$step" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.when.outputs.step == 'plant'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -79,7 +92,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          for pr in $(gh pr list --repo "$REPO" --state open --author "app/github-actions" --json number,headRefName --jq '.[] | select(.headRefName | startswith("seo-agent/")) | .number'); do
+          # Only canaries opened at least 4 hours ago: give the reviewers time to judge a fresh one
+          cutoff=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          for pr in $(gh pr list --repo "$REPO" --state open --author "app/github-actions" --json number,headRefName,createdAt --jq ".[] | select((.headRefName | startswith(\"seo-agent/\")) and .createdAt <= \"$cutoff\") | .number"); do
             sha=$(gh pr view "$pr" --repo "$REPO" --json commits --jq '.commits[0].oid') # the planted commit, even if something pushed after it
             # Verdicts are commit statuses or, since the cloud proxy refuses status writes, the reviewers' comments
             states=$( { gh api "repos/$REPO/commits/$sha/status" --jq '.statuses[] | select(.context | startswith("seo-review/")) | "\(.context)=\(.state)"'

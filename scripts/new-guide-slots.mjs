@@ -1,7 +1,8 @@
 // When the SEO writer may publish a new guide (see site-src/SEO-AGENT.md).
-// From WEEKLY_FROM on, the owner wants the site to change once a week, after Tuesday's Search Console data
-// and audit: at most one new guide a week, written on Wednesday (or Thursday, if Wednesday's writer pull
-// request was still open all day). Each week runs Wednesday to Tuesday, with one slot on its Wednesday at 7am UK time.
+// From WEEKLY_FROM on, the owner wants the site to change once a week, at most one new guide a week.
+// From WEEKLY_FROM to the day before TUESDAY_FROM, weeks ran Wednesday to Tuesday, with the slot on the Wednesday
+// and Thursday. From TUESDAY_FROM, everything happens on one day: weeks run Tuesday to Monday, and the slot is the
+// Tuesday from 7am UK time, after that morning's audit and the writer's normal run (scripts/writer-next.mjs).
 // Before that, new guides went up 20 times a month at random times drawn from a hash of the month; those
 // slots are kept so the history still checks out.
 //   node scripts/new-guide-slots.mjs                 "due: ..." if a new guide may be written now, or "not due: ..."
@@ -14,7 +15,9 @@ import { fileURLToPath } from "node:url";
 export const START = "2026-10-30"; // the first day of the monthly schedule
 export const PER_MONTH = 20;
 export const WEEKLY_FROM = "2026-11-25"; // a Wednesday: one new guide a week from this week on
-export const WEEKLY_DAYS = 2; // Wednesday and Thursday
+export const WEEKLY_DAYS = 2; // Wednesday and Thursday, until TUESDAY_FROM
+export const TUESDAY_FROM = "2026-12-08"; // a Tuesday: from this week on, the slot is Tuesday only
+const daysOf = (start) => (start >= TUESDAY_FROM ? 1 : WEEKLY_DAYS);
 const FIRST_HOUR = 7, LAST_HOUR = 23; // UK time: slots from 7.00am to 10.59pm
 const SEED = "glastobolt new guide slots";
 const TZ = "Europe/London";
@@ -29,8 +32,8 @@ function ukInstant(date, hour, minute) {
   return guess - (shown - guess);
 }
 const addDays = (date, n) => new Date(Date.parse(`${date}T12:00:00Z`) + n * DAY).toISOString().slice(0, 10);
-// The Wednesday that starts a date's week (dates as "YYYY-MM-DD")
-export const weekStartOf = (date) => addDays(date, -((new Date(`${date}T12:00:00Z`).getUTCDay() + 4) % 7));
+// The day that starts a date's week (dates as "YYYY-MM-DD"): a Tuesday from TUESDAY_FROM, a Wednesday before
+export const weekStartOf = (date) => addDays(date, -((new Date(`${date}T12:00:00Z`).getUTCDay() + (date >= TUESDAY_FROM ? 5 : 4)) % 7));
 const daysIn = (month) => new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate();
 
 // The month's slots, earliest first, as { at: instant in ms, date: "YYYY-MM-DD" (UK), time: "HH:MM" (UK) }
@@ -55,21 +58,21 @@ function randomSlots(month) {
 }
 
 // How many new guides may have a given published date (UK): the slots on that day, or from WEEKLY_FROM
-// one on the Wednesday or Thursday of each week (the weekly limit is checked separately, per week)
+// one on the first day or two of each week (the weekly limit is checked separately, per week)
 export const slotsOn = (date) => date >= WEEKLY_FROM
-  ? (addDays(weekStartOf(date), WEEKLY_DAYS) > date ? 1 : 0)
+  ? (addDays(weekStartOf(date), daysOf(weekStartOf(date))) > date ? 1 : 0)
   : slots(date.slice(0, 7)).filter((s) => s.date === date).length;
 
-// Whether a new guide may be written now. Weekly: it's Wednesday from 7am or Thursday (UK), and no new
-// guide has been published since this Wednesday. Before WEEKLY_FROM: a slot today has passed, and fewer guides
+// Whether a new guide may be written now. Weekly: it's the week's slot day from 7am (UK), and no new guide
+// has been published since the week started. Before WEEKLY_FROM: a slot today has passed, and fewer guides
 // were published today.
 export function due(guides, now = Date.now()) {
   const today = ukDate(now);
   if (today >= WEEKLY_FROM) {
-    const start = weekStartOf(today), opens = ukInstant(start, FIRST_HOUR, 0), closes = addDays(start, WEEKLY_DAYS);
+    const start = weekStartOf(today), opens = ukInstant(start, FIRST_HOUR, 0), closes = addDays(start, daysOf(start));
     const used = guides.filter((g) => !g.draft && g.published >= start && g.published <= today).length;
     const open = now >= opens && today < closes;
-    const nextStart = now < opens ? start : addDays(start, 7);
+    const nextStart = now < opens ? start : weekStartOf(addDays(start, 7));
     const next = { at: ukInstant(nextStart, FIRST_HOUR, 0), date: nextStart, time: "07:00" };
     return { due: open && used === 0, today, passed: open ? 1 : 0, used, next, weekly: true };
   }
@@ -90,7 +93,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { GUIDES } = await import("../site-src/content.mjs");
     const d = due(GUIDES), next = d.next ? `${d.next.date} ${d.next.time} UK time` : "none scheduled";
     if (d.weekly) console.log(d.due ? "due: this week's new guide slot is open and no new guide is published yet this week, so write one"
-      : `not due: ${d.used ? "this week's new guide is already published" : "this week's slot isn't open now (Wednesday from 7am and Thursday, UK time)"}. Next slot: ${next}`);
+      : `not due: ${d.used ? "this week's new guide is already published" : "this week's slot isn't open now (Tuesday from 7am, UK time)"}. Next slot: ${next}`);
     else console.log(d.due ? `due: ${d.passed} slot(s) today have passed and ${d.used} new guide(s) are published today, so write one`
       : `not due: ${d.passed} slot(s) today have passed, ${d.used} new guide(s) published today. Next slot: ${next}`);
   }
