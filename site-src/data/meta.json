@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-21",
   "period": {
-    "start": "2026-11-14",
-    "end": "2026-12-11"
+    "start": "2026-11-21",
+    "end": "2026-12-18"
   },
   "previous": {
-    "start": "2026-10-17",
-    "end": "2026-11-13"
+    "start": "2026-10-24",
+    "end": "2026-11-20"
   },
   "property": "sc-domain:glastobolt.co.uk",
   "min_impressions_for_flags": 100,
   "traffic": {
-    "clicks_28d": 749,
-    "impressions_28d": 38332,
-    "clicks_prev_28d": 182,
-    "impressions_prev_28d": 6876,
-    "clicks_change_pct": 312
+    "clicks_28d": 280,
+    "impressions_28d": 20969,
+    "clicks_prev_28d": 693,
+    "impressions_prev_28d": 28313,
+    "clicks_change_pct": -60
   }
 }
