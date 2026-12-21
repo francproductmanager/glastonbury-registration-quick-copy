@@ -12,6 +12,6 @@
     "playwright": "1.66.0"
   },
   "dependencies": {
-    "@netlify/blobs": "11.1.13"
+    "@netlify/blobs": "11.1.14"
   }
 }
