@@ -45,7 +45,7 @@ const CHARITY = {
 };
 // The festival's 2027 job sheets (PDFs linked from the Jobs section of its info page), for the jobs guide
 const JOBS2027 = [
-  ["Glastonbury Festival: Tent Lead 2027 job sheet (PDF)", "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/11/Tent-Lead-2027.pdf"],
+  ["Glastonbury Festival: Health and Safety Coordinator 2027 job sheet (PDF)", "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/12/Health-and-Safety-Coordinator-2027.pdf"],
   ["Glastonbury Festival: Accessibility Team Assistant 2027 job sheet (PDF)", "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/11/Accessibility-Team-Assistant-2027.pdf"],
   ["Glastonbury Festival: Catering Assistant 2027 job sheet (PDF)", "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/11/Catering-Assistant-2027-Ready-for-Website.pdf"],
   ["Glastonbury Festival: Procurement Assistant 2027 job sheet (PDF)", "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/11/Procurement-Assistant-2027-Ready-for-Website.pdf"],
@@ -2343,10 +2343,10 @@ export const GUIDES = [
     topic: "missed",
     title: "Glastonbury Festival jobs: paid work and how to apply",
     summary: "Paid jobs at Glastonbury Festival: when it recruits, the 2027 roles on its website, the pay, the right to work in the UK, the clear-up crew and trader jobs.",
-    updated: "2 December 2026", isoDate: "2026-12-02",
+    updated: "26 December 2026", isoDate: "2026-12-26",
     body: [
       "**Glastonbury Festival hires temporary staff every year, and recruiting for 2027 has started.** Its information page says most departments begin recruiting in the late autumn and into the early new year, for jobs starting in the spring, and that roles are advertised on the festival's own website first. You need the right to work in the UK. This guide covers the paid jobs the festival lists, what they pay, how to apply, and the other paid work around the festival.",
-      "Everything here is from the Jobs section of the [festival's information page](https://www.glastonburyfestivals.co.uk/info/) and the job sheets it has linked to, read in full on 2 December 2026. Volunteering for a ticket is a different route, covered in [volunteering at Glastonbury 2027](/guides/glastonbury-volunteering-2027/).",
+      "Everything here is from the Jobs section of the [festival's information page](https://www.glastonburyfestivals.co.uk/info/) and the job sheets it has linked to. We read the page's Jobs section and the current job sheet in full on 26 December 2026. Volunteering for a ticket is a different route, covered in [volunteering at Glastonbury 2027](/guides/glastonbury-volunteering-2027/).",
       { h2: "Paid work or volunteering?" },
       { table: {
         head: ["", "A paid job", "Volunteering"],
@@ -2367,11 +2367,11 @@ export const GUIDES = [
         "In all, the festival sustained over **1,100 UK jobs**, 325 of them in Somerset.",
       ] },
       { h2: "The jobs advertised for 2027" },
-      "When we checked on 2 December 2026, the information page listed one vacancy for the 2027 festival: **Tent Lead**. On 20 November it listed six fixed-term jobs, each with its own job sheet; the other five have since come off the page. Their sheets still show the kind of work the festival hires for, so all six are below. All are based at the festival's offices at Worthy Farm in Pilton, and all involve some weekend work around the festival.",
+      "When we checked on 26 December 2026, the information page listed one vacancy for the 2027 festival: **Health and Safety Coordinator**. In November it listed other fixed-term jobs, each with its own job sheet, and those have since come off the page. Five of their sheets can still be opened and show the kind of work the festival hires for, so they are below too. All are based at the festival's offices at Worthy Farm in Pilton, and all involve some weekend work around the festival.",
       { table: {
-        head: ["Job", "What it involves", "Worth knowing", "Listed on 2 December 2026?"],
+        head: ["Job", "What it involves", "Worth knowing", "Listed on 26 December 2026?"],
         rows: [
-          ["Tent Lead", "Making sure every tent and marquee goes up on the right date, in the right place, and is signed off", "Full UK driving licence and a plant licence", "Yes"],
+          ["Health and Safety Coordinator", "Promoting health and safety across the site: working with department heads and contractors, reviewing contractors' safety information, and keeping risk assessments and accident records", "Experience in a similar role is required; NEBOSH, IOSH or NVQ qualifications are desirable", "Yes"],
           ["Accessibility Team Assistant", "Supporting the accessibility team with enquiries, applications, records and passes, then working from the accessible campsite office during the festival", "Part time at first; a full UK driving licence is essential", "No"],
           ["Catering Assistant", "Coordinating crew catering across three venues: meal counts, dietary needs and meal tickets", "Office based", "No"],
           ["Procurement Assistant", "Helping the purchasing manager with orders, suppliers and hired goods", "Office based", "No"],
@@ -2379,7 +2379,7 @@ export const GUIDES = [
           ["The Hatch", "The front desk for crew: keys for accommodation, vehicles and cabins, meal tickets and passes", "Suits customer service or reception experience", "No"],
         ],
       } },
-      "The Tent Lead job pays **{{fact:jobsPay}}**, runs from **{{fact:jobsContracts}}**, and its sheet asks for applications by **{{fact:jobsApplyBy}}**. The festival says most departments recruit from the late autumn into the early new year, and to keep an eye on its vacancies list for updates. Each new sheet gives its own dates and rate, so open the one you want before you apply.",
+      "The Health and Safety Coordinator job pays **{{fact:jobsPay}}**, runs from **{{fact:jobsContracts}}**, and its sheet asks for applications by **{{fact:jobsApplyBy}}**. The festival says most departments recruit from the late autumn into the early new year, and to keep an eye on its vacancies list for updates. Each new sheet gives its own dates and rate, so open the one you want before you apply.",
       { h2: "How to apply" },
       { ol: [
         "**Open the job sheet** from the Jobs section of the festival's information page, and check the dates, hours and anything it requires, like a driving licence.",
@@ -3400,6 +3400,10 @@ export const PAGES = [
     description: "A dated log of changes to Glasto Quick Copy's guides and tool: new guides, corrections and updates after each Glastonbury ticket sale.",
     lead: "What's changed on this site and when. We update the guides after every sale and official announcement.",
     body: [
+      { h2: "26 December 2026" },
+      { ul: [
+        "**Updated:** [Glastonbury Festival jobs](/guides/glastonbury-festival-jobs/) rechecked against the festival's information page: the one 2027 vacancy now listed is Health and Safety Coordinator, with its pay, contract dates and closing date. The Tent Lead vacancy has closed and come off the page.",
+      ] },
       { h2: "2 December 2026" },
       { ul: [
         "**Updated:** [Glastonbury Festival jobs](/guides/glastonbury-festival-jobs/) rechecked against the festival's information page: one 2027 vacancy is now listed, Tent Lead, with its pay, contract dates and closing date. The five other jobs listed in November have come off the page.",
