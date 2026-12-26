@@ -55,6 +55,10 @@ One new guide a week at most, after the week's data, audit and normal run. `scri
 5. Otherwise do **Before you start** above, create the branch `seo-agent/<today>-new-<hhmm>` (UK time now) from the latest `main`, and write **one** new guide: the highest Missing or `Publish draft:` item in the backlog that passes the overlap and neighbour checks (**A new guide**, below), with links in from at least two guides and its updates page entry. Do nothing else: no other backlog items, no refreshes beyond the links in. If no item can be written to standard, write nothing, log why, and stop: the slot is lost, which is better than a weak guide.
 6. Your log is `site-src/log/<today>-writer-new-<hhmm>.md`. Then check and open the pull request as below, titled `SEO writer: <today> new guide`.
 
+### A catch-up run (only when the owner asks)
+
+A missed slot is never made up by an agent on its own. The owner can approve extra slots for a named week: they are listed as `CATCH_UP` in `scripts/new-guide-slots.mjs`, and nowhere else. A catch-up run is started by the owner, not by a schedule. It uses the branch `seo-agent/<today>-new-catchup` and the log `site-src/log/<today>-writer-new-catchup.md`, and writes one new guide for each catch-up slot still unused that week, at most: the highest Missing items in the backlog, in order, each to the full standard of **A new guide** below (overlap and neighbour checks, 900 words, every fact from a source read in full, links in from at least two guides, its own updates page bullet). It skips an item that can't be written to standard and says why in its log. It does nothing else, and the pull request is titled `SEO writer: <today> catch-up guides`.
+
 ### Reading sources
 
 Most of your mistakes so far came from reading a source in pieces. So:

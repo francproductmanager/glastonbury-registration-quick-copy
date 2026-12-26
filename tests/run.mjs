@@ -464,13 +464,15 @@ await test("Every live guide has a published date; neighbouring guides go live a
 });
 await test("New guides go live only in their slots: no more on a day than it has slots, and one a week at most from the weekly start", async () => {
   const { GUIDES } = await import(join(ROOT, "site-src", "content.mjs"));
-  const { START, WEEKLY_FROM, slotsOn, weekStartOf } = await import(join(ROOT, "scripts", "new-guide-slots.mjs"));
+  const { START, WEEKLY_FROM, slotsOn, weekStartOf, weekLimit } = await import(join(ROOT, "scripts", "new-guide-slots.mjs"));
   const perWeek = new Map();
   for (const g of GUIDES) if (!g.draft && g.published >= WEEKLY_FROM) perWeek.set(weekStartOf(g.published), [...(perWeek.get(weekStartOf(g.published)) || []), g.slug]);
-  for (const [monday, slugs] of perWeek) assert(slugs.length <= 1, `${slugs.join(", ")} all published in the week from ${monday}: the owner wants one new guide a week at most`);
+  for (const [monday, slugs] of perWeek) assert(slugs.length <= weekLimit(monday), `${slugs.join(", ")} all published in the week from ${monday}: the owner wants one new guide a week at most (${weekLimit(monday)} that week, with any catch-up slots)`);
   eq([slotsOn("2026-12-02"), slotsOn("2026-12-03"), slotsOn("2026-12-04"), slotsOn("2026-12-07")], [1, 1, 0, 0], "weekly slots: Wednesday and Thursday only, until the Tuesday cycle");
   eq([slotsOn("2026-12-08"), slotsOn("2026-12-09"), slotsOn("2026-12-14"), slotsOn("2026-12-15")], [1, 0, 0, 1], "weekly slots from 8 December: Tuesday only");
   eq([weekStartOf("2026-12-07"), weekStartOf("2026-12-08"), weekStartOf("2026-12-14")], ["2026-12-02", "2026-12-08", "2026-12-08"], "weeks run Tuesday to Monday from 8 December");
+  eq([weekLimit("2026-12-15"), weekLimit("2026-12-22"), weekLimit("2026-12-29")], [1, 5, 1], "the owner's one-off catch-up: four extra new guides in the week from 22 December only");
+  eq([slotsOn("2026-12-21"), slotsOn("2026-12-22"), slotsOn("2026-12-26"), slotsOn("2026-12-28"), slotsOn("2026-12-29"), slotsOn("2026-12-30")], [0, 5, 4, 4, 1, 0], "catch-up slots can be used on any day of their week, and end with it");
   const perDay = new Map();
   for (const g of GUIDES) if (!g.draft && g.published >= START) perDay.set(g.published, [...(perDay.get(g.published) || []), g.slug]);
   for (const [date, slugs] of perDay) {

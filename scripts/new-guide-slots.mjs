@@ -9,6 +9,7 @@
 //   node scripts/new-guide-slots.mjs --list [YYYY-MM]  every slot in a month (this month by default)
 // A slot can be used on its own day only: one missed (an open pull request, a ticket moment, no backlog item
 // ready) is not made up later, so missed slots never turn into a burst of guides.
+// The one exception is CATCH_UP, below: extra slots the owner approved for a named week.
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +18,13 @@ export const PER_MONTH = 20;
 export const WEEKLY_FROM = "2026-11-25"; // a Wednesday: one new guide a week from this week on
 export const WEEKLY_DAYS = 2; // Wednesday and Thursday, until TUESDAY_FROM
 export const TUESDAY_FROM = "2026-12-08"; // a Tuesday: from this week on, the slot is Tuesday only
+// One-off catch-up, approved by the owner on 26 December 2026. No new guide went live in the four weeks from
+// 30 November: the Tuesday tasks had no access to GitHub, and three expired facts blocked every pull request.
+// So the week from 22 December may carry four extra new guides, on any day of that week. Add a week here only
+// when the owner asks for it.
+export const CATCH_UP = { "2026-12-22": 4 }; // the day a week starts: extra new guides that week
+// How many new guides may go live in the week that starts on a given day
+export const weekLimit = (start) => 1 + (CATCH_UP[start] || 0);
 const daysOf = (start) => (start >= TUESDAY_FROM ? 1 : WEEKLY_DAYS);
 const FIRST_HOUR = 7, LAST_HOUR = 23; // UK time: slots from 7.00am to 10.59pm
 const SEED = "glastobolt new guide slots";
@@ -58,9 +66,10 @@ function randomSlots(month) {
 }
 
 // How many new guides may have a given published date (UK): the slots on that day, or from WEEKLY_FROM
-// one on the first day or two of each week (the weekly limit is checked separately, per week)
+// one on the first day or two of each week (the weekly limit is checked separately, per week), plus any
+// catch-up slots for that week, which can be used on any of its days
 export const slotsOn = (date) => date >= WEEKLY_FROM
-  ? (addDays(weekStartOf(date), daysOf(weekStartOf(date))) > date ? 1 : 0)
+  ? (addDays(weekStartOf(date), daysOf(weekStartOf(date))) > date ? 1 : 0) + (CATCH_UP[weekStartOf(date)] || 0)
   : slots(date.slice(0, 7)).filter((s) => s.date === date).length;
 
 // Whether a new guide may be written now. Weekly: it's the week's slot day from 7am (UK), and no new guide
