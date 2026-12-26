@@ -12,7 +12,8 @@
 const Y2027 = "https://www.glastonburyfestivals.co.uk/news/glastonbury-2027-ticket-information-confirmed/";
 const CHECKED = "2026-10-28";
 const INFO = "https://www.glastonburyfestivals.co.uk/info/";
-const SUNDAY_TERMS = "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/10/GF-Sunday-Ticket-TCs-2027-FINAL-CL-.pdf";
+const SUNDAY_TERMS = "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/12/GF-Sunday-Ticket-TCs-2027.pdf";
+const ABBEY = "https://www.glastonburyfestivals.co.uk/news/2027-abbey-extravaganza-to-be-headlined-by-van-morrison/";
 const JOBS_SHEET = "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/12/Health-and-Safety-Coordinator-2027.pdf";
 
 export const FACTS = {
@@ -63,7 +64,12 @@ export const FACTS = {
   jobsContracts: { value: "1 February to 30 July 2027", meaning: "Contract dates on the Health and Safety Coordinator 2027 job sheet (\"1st February 2027\" to \"30th July 2027\", fixed term), the only vacancy listed on 26 December 2026", source: JOBS_SHEET, checked: "2026-12-26", recheckBy: "2027-01-03" },
   jobsApplyBy: { value: "3 January 2027", meaning: "Closing date on the Health and Safety Coordinator 2027 job sheet (\"by 3rd January 2027\"), the only vacancy listed on 26 December 2026", source: JOBS_SHEET, checked: "2026-12-26", recheckBy: "2027-01-03" },
   mealDeal: { value: "£6 meal deal", meaning: "The meal deal the food section of the info page says 300 stallholders (over 75 percent of traders) offered \"this year\"; the page doesn't say which festival that was, so recheck when 2027 traders are confirmed", source: INFO, checked: "2026-11-21", recheckBy: "2027-03-01" },
-  sundayEntry: { value: "8am on Sunday 27 June 2027", meaning: "Earliest entry on a 2027 Sunday ticket", source: SUNDAY_TERMS, checked: "2026-11-21", recheckBy: "2027-06-27" },
+  abbeyDate: { value: "Saturday 7 August 2027", meaning: "Date of the 2027 Glastonbury Abbey Extravaganza concert (announcement: \"Saturday, 7th August, 2027\")", source: ABBEY, checked: "2026-12-26", recheckBy: "2027-08-07" },
+  abbeyAdvancePrices: { value: "£60 for adults and £30 for children aged up to 16", meaning: "Advance ticket prices for the 2027 Abbey Extravaganza (announcement: \"Advance tickets cost £60 for adults and £30 for children aged up to 16\")", source: ABBEY, checked: "2026-12-26", recheckBy: "2027-08-07" },
+  abbeyGatePrices: { value: "£70 for adults and £35 for children", meaning: "Prices on the gate for any tickets left for the 2027 Abbey Extravaganza (announcement: \"any remaining tickets will cost £70 / £35 on the gate\")", source: ABBEY, checked: "2026-12-26", recheckBy: "2027-08-07" },
+  abbeyAccessOpens: { value: "1 February 2027", meaning: "When Access Applications open for the 2027 Abbey Extravaganza, in the Extravaganza section of the info page (\"Access Applications will open on the 1st February 2027\")", source: INFO, checked: "2026-12-26", recheckBy: "2027-02-01" },
+  abbeyAccessCardPrice: { value: "£15 for three years", meaning: "Cost of a Nimbus Access Card, one of the two ways to support an Abbey Extravaganza access application, as the info page gives it (\"Access Card: £15 for three years\")", source: INFO, checked: "2026-12-26", recheckBy: "2027-08-07" },
+  sundayEntry: { value: "8am on Sunday 27 June 2027", meaning: "Earliest entry on a 2027 Sunday ticket", source: SUNDAY_TERMS, checked: "2026-12-26", recheckBy: "2027-06-27" },
 };
 
 // Ticket moments: when people search most and a wrong fact costs readers the most. From 14 days before

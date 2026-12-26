@@ -3,6 +3,38 @@
  "items": [
   {
    "date": "2026-12-26",
+   "tag": "New",
+   "title": "Glastonbury 2027 line-up so far: every act announced",
+   "summary": "The Glastonbury 2027 line-up so far: every name on the festival's first poster, what hasn't been announced yet, and what it means if you don't have a ticket.",
+   "topic": "Glastonbury 2027: where things stand",
+   "href": "/guides/glastonbury-2027-line-up/"
+  },
+  {
+   "date": "2026-12-26",
+   "tag": "New",
+   "title": "Glastonbury Abbey Extravaganza 2027: tickets and info",
+   "summary": "Glastonbury Abbey Extravaganza 2027: the date, Van Morrison and Kingfishr, ticket prices, where to buy, camping by the Tor, the park and ride and access.",
+   "topic": "Missed out?",
+   "href": "/guides/glastonbury-abbey-extravaganza-2027/"
+  },
+  {
+   "date": "2026-12-26",
+   "tag": "New",
+   "title": "What to take to Glastonbury, and what you can't bring",
+   "summary": "The festival's own packing list for Glastonbury, the ID you need, and what you can't bring: glass, gazebos, disposable vapes, knives and more.",
+   "topic": "Coaches, access and families",
+   "href": "/guides/what-to-take-to-glastonbury/"
+  },
+  {
+   "date": "2026-12-26",
+   "tag": "New",
+   "title": "Can you take medication to Glastonbury? The rules",
+   "summary": "Yes, you can take prescribed medicine to Glastonbury. The festival's rules for the gate, fridge storage, the on-site pharmacies and what to do if you run out.",
+   "topic": "Coaches, access and families",
+   "href": "/guides/taking-medication-to-glastonbury/"
+  },
+  {
+   "date": "2026-12-26",
    "tag": "Updated",
    "title": "Glastonbury Festival jobs: paid work and how to apply",
    "summary": "Paid jobs at Glastonbury Festival: when it recruits, the 2027 roles on its website, the pay, the right to work in the UK, the clear-up crew and trader jobs.",
@@ -24,38 +56,6 @@
    "summary": "How to volunteer at Glastonbury 2027 with Oxfam, WaterAid or Greenpeace: when applications open, shifts, deposits, what you get and how to get a place.",
    "topic": "Missed out?",
    "href": "/guides/glastonbury-volunteering-2027/"
-  },
-  {
-   "date": "2026-11-24",
-   "tag": "New",
-   "title": "Going to Glastonbury on your own: tickets, travel and help",
-   "summary": "Going to Glastonbury alone: booking one ticket, why queueing solo doesn't hurt your chances, paying your own balance, travelling alone and finding help on site.",
-   "topic": "Before the sale",
-   "href": "/guides/glastonbury-on-your-own/"
-  },
-  {
-   "date": "2026-11-24",
-   "tag": "Updated",
-   "title": "Glastonbury 2027 resale: date, rules and how to get ready",
-   "summary": "The Glastonbury 2027 resale is confirmed for spring 2027. When it's likely to be, registration, tickets per booking, paying in full and how to get ready.",
-   "topic": "Missed out?",
-   "href": "/guides/glastonbury-2027-resale/"
-  },
-  {
-   "date": "2026-11-22",
-   "tag": "Updated",
-   "title": "Glastonbury 2027 balance payment and what to do before June",
-   "summary": "The 2027 balance window (1 to 7 April 2027), how paying it works, parking and protection, and a month by month list of what to do between booking and the festival.",
-   "topic": "After you've booked",
-   "href": "/guides/got-a-glastonbury-ticket-what-next/"
-  },
-  {
-   "date": "2026-11-22",
-   "tag": "Updated",
-   "title": "Lost your Glastonbury registration number? Find or change it",
-   "summary": "How to get your Glastonbury registration number back with the official lookup, what to do if it finds nothing, and how to change your photo, postcode or email.",
-   "topic": "Before the sale",
-   "href": "/guides/glastonbury-registration-number-lookup/"
   }
  ],
  "dates": [
