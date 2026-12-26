@@ -13,6 +13,7 @@ const Y2027 = "https://www.glastonburyfestivals.co.uk/news/glastonbury-2027-tick
 const CHECKED = "2026-10-28";
 const INFO = "https://www.glastonburyfestivals.co.uk/info/";
 const SUNDAY_TERMS = "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/10/GF-Sunday-Ticket-TCs-2027-FINAL-CL-.pdf";
+const JOBS_SHEET = "https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/12/Health-and-Safety-Coordinator-2027.pdf";
 
 export const FACTS = {
   ticketPrice: { value: "£408", meaning: "2027 general admission ticket, including the £5 booking fee", source: Y2027, checked: CHECKED, recheckBy: "2027-06-27" },
@@ -58,9 +59,9 @@ export const FACTS = {
   greenpeaceOnSite: { value: "Tuesday 22 to Monday 28 June 2027", meaning: "When Greenpeace's Glastonbury 2027 volunteers must be available on site (its page: \"from Tuesday 22nd June until Monday 28th June 2027\")", source: "https://www.greenpeace.org.uk/volunteering/volunteering-at-festivals/glastonbury/", checked: "2026-11-16", recheckBy: "2027-06-28" },
   oxfamDeposit: { value: "£250", meaning: "Oxfam's refundable stewarding deposit for weekend festivals other than Boomtown (its stewarding FAQ: \"Weekend festivals (except Boomtown): £250\"); Glastonbury is one of the weekend festivals Oxfam stewards", source: "https://festivals.oxfam.org.uk/info/frequently-asked-questions/questions-about-stewarding/", checked: "2026-11-24", recheckBy: "2027-01-31" },
   coachAccessDeadline: { value: "30 April 2027", meaning: "Deadline, in the ticket + coach booking terms for the 2027 festival on the info page, to email coachtravel@seetickets.com and accessibility@glastofest.co.uk if you need wheelchair access or storage on your coach (the terms say \"no later than 30th April\"). A different deadline from accessCampsiteDeadline, which happens to fall on the same day", source: INFO, checked: "2026-11-16", recheckBy: "2027-04-30" },
-  jobsPay: { value: "£19 an hour", meaning: "Hourly pay on the Tent Lead 2027 job sheet, the only vacancy in the Jobs section of the info page on 2 December 2026 (sheet: \"Pay rate £19 per hour\")", source: INFO, checked: "2026-12-02", recheckBy: "2026-12-08" },
-  jobsContracts: { value: "4 May to 16 July 2027", meaning: "Contract dates on the Tent Lead 2027 job sheet (\"Duration 4th May\" to \"16th July\"), the only vacancy listed on 2 December 2026", source: INFO, checked: "2026-12-02", recheckBy: "2026-12-08" },
-  jobsApplyBy: { value: "8 December 2026", meaning: "Closing date on the Tent Lead 2027 job sheet (\"by 8th December 2026\"), the only vacancy listed on 2 December 2026", source: INFO, checked: "2026-12-02", recheckBy: "2026-12-08" },
+  jobsPay: { value: "£17.50 an hour", meaning: "Hourly pay on the Health and Safety Coordinator 2027 job sheet, the only vacancy in the Jobs section of the info page on 26 December 2026 (sheet: \"Pay rate\" \"£17.50hour\")", source: JOBS_SHEET, checked: "2026-12-26", recheckBy: "2027-01-03" },
+  jobsContracts: { value: "1 February to 30 July 2027", meaning: "Contract dates on the Health and Safety Coordinator 2027 job sheet (\"1st February 2027\" to \"30th July 2027\", fixed term), the only vacancy listed on 26 December 2026", source: JOBS_SHEET, checked: "2026-12-26", recheckBy: "2027-01-03" },
+  jobsApplyBy: { value: "3 January 2027", meaning: "Closing date on the Health and Safety Coordinator 2027 job sheet (\"by 3rd January 2027\"), the only vacancy listed on 26 December 2026", source: JOBS_SHEET, checked: "2026-12-26", recheckBy: "2027-01-03" },
   mealDeal: { value: "£6 meal deal", meaning: "The meal deal the food section of the info page says 300 stallholders (over 75 percent of traders) offered \"this year\"; the page doesn't say which festival that was, so recheck when 2027 traders are confirmed", source: INFO, checked: "2026-11-21", recheckBy: "2027-03-01" },
   sundayEntry: { value: "8am on Sunday 27 June 2027", meaning: "Earliest entry on a 2027 Sunday ticket", source: SUNDAY_TERMS, checked: "2026-11-21", recheckBy: "2027-06-27" },
 };
