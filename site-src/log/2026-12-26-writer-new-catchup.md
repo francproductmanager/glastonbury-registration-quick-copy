@@ -25,7 +25,7 @@ After writing, `--slug` on each new guide lists nothing at CHECK or HIGH. The fo
 
 All four are published today, and each is over 1,100 words of its own text.
 
-- `glastonbury-2027-line-up`, topic "now", after the next sale guide. Every name from the festival's announcement of 18 November 2026, in its order: 12 first, then 47 alphabetically, 59 in all. The festival prints them in capitals; the capital letters in the guide are mine. No headliner, stage or day is given, so the guide says so. The Michael Eavis interview of 23 December is quoted for three words only and described as his view.
+- `glastonbury-2027-line-up`, topic "now", after the next sale guide. Every name from the festival's announcement of 18 November 2026, in its order: 12 first, then 53 alphabetically, 65 in all. The festival prints them in capitals; the capital letters in the guide are mine. No headliner, stage or day is given, so the guide says so. The Michael Eavis interview of 23 December is quoted for three words only and described as his view.
 - `glastonbury-abbey-extravaganza-2027`, topic "missed", before the VIP guide. From the announcement of 1 December and the Extravaganza section of the info page. Left out, as the audit asked: the "posted before Christmas" and Christmas Eve shop lines. The Abbey's own website is named in plain text and not linked, so no new site is added to `link-domains.txt`.
 - `what-to-take-to-glastonbury`, topic "travel", after the money guide. The info page's packing list, "what not to bring" list and prohibited items, with the showers, lock-ups and Info Points sections.
 - `taking-medication-to-glastonbury`, topic "travel", after the packing guide. The prescribed medicine policy, point by point, and the medical and first aid section. It says plainly that it isn't medical advice.
@@ -72,3 +72,11 @@ Four new guides change how much every word counts in the overlap check, because 
 Neither guide's date is changed. No pair was added to the waiting list in the test.
 
 For the auditor and the owner: eleven pairs now sit between 0.285 and 0.3. Any new guide on a new subject nudges them all up a little, so the weekly new guide will keep tripping this test on guides it didn't touch. The pairs closest to the limit are worth a real edit (cutting what one repeats from the other) before the next new guide: the first time guide and the queue guide (0.298), the group guide and the spreadsheet guide (0.297), the tips guide and the queue guide (0.296), and the tips guide and the checklist (0.294).
+
+## After the first review
+
+Both reviewers failed the first two commits, and they were right.
+
+- The line-up guide had dropped the last six names on the poster (Underworld, The War on Drugs, Westside Cowboy, The Womack Sisters, Wunderhorse and Young Fathers) and counted 59 where the festival lists 65. The six are added in the festival's order, the counts now say 65 and 53, and the last table column is "T to Y". This time the guide was compared with the announcement by a script, name by name: 65 names in the source, none missing, the table in the same order.
+- The Abbey Extravaganza guide had one sentence the sources don't support (an "annual concert organised by Michael Eavis" and an "earliest known record"). It now says only what the festival says: the event takes place in the historic grounds of the eighth-century Glastonbury Abbey.
+- Reviewer b's optional note is taken too: "don't buy a ticket for that person" now carries the festival's condition, that you have the +1 symbol on your card or pass.
