@@ -2968,7 +2968,7 @@ export const GUIDES = [
           ["Tipi", "The Tipi Village, on the southern slopes of the site", "£2,000, for up to six adults"],
         ],
       } },
-      "These are the prices on the [festival's information page](https://www.glastonburyfestivals.co.uk/info/) on 29 December 2026. They are for the tent or pitch only: **festival tickets aren't included**, and neither is bedding. At Worthy View and Sticklinch you bring your own camping beds and bedding; at Pylon Field and Holt Farm the festival says you can add airbeds or bedding to your booking (and if you have already booked a bell tent there, you can add them to it now), or bring your own.",
+      "These are the prices on the [festival's information page](https://www.glastonburyfestivals.co.uk/info/) on 29 December 2026. They are for the tent or pitch only: **festival tickets aren't included**, and neither is bedding. At Worthy View and Sticklinch you bring your own camping beds and bedding; at Pylon Field, and for the bell tent at Holt Farm, the festival says you can add airbeds or bedding to your booking (including one you have already made), or bring your own. Holt Farm's yurts and tipi tent come without bedding, so bring your own.",
       { h2: "Booking any of the four campsites" },
       "The festival's 2027 booking terms for its official campsites say:",
       { ul: [
